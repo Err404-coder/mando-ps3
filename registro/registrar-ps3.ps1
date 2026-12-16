@@ -27,7 +27,10 @@ $preparar = @'
 set -e
 systemctl stop bluetooth 2>/dev/null || true
 # El kernel de WSL no abre firmware comprimido con zstd; se deja una copia sin comprimir.
-for f in /lib/firmware/intel/ibt-0040-*.zst; do [ -e "${f%.zst}" ] || zstd -dqk "$f" || { echo "Falta zstd en Linux: apt install zstd"; exit 1; }; done
+for f in /lib/firmware/intel/ibt-*.zst; do
+  [ -e "$f" ] || { echo "Aviso: falta el firmware de Intel en Linux (apt install linux-firmware)"; break; }
+  [ -e "${f%.zst}" ] || zstd -dqk "$f" || { echo "Aviso: falta zstd en Linux (apt install zstd)"; break; }
+done
 modprobe vhci_hcd; modprobe btusb
 '@ -replace "`r", ''
 wsl -d $Distro -u root -e bash -c $preparar
@@ -45,12 +48,14 @@ try {
     usbipd attach --wsl $Distro --busid $bus
     if ($LASTEXITCODE) { throw 'Windows no ha prestado el adaptador Bluetooth.' }
     wsl -d $Distro -u root -e bash -c 'for i in $(seq 30); do [ -e /sys/class/bluetooth/hci0 ] && break; sleep 1; done; sleep 4; systemctl stop bluetooth 2>/dev/null; [ -e /sys/class/bluetooth/hci0 ]'
-    if ($LASTEXITCODE) { throw 'Linux no ha reconocido el adaptador Bluetooth.' }
+    if ($LASTEXITCODE) { throw 'Linux no ha reconocido el adaptador Bluetooth. Mira los avisos de arriba y registro/README.md.' }
     $extra = if ($Ensayo) { '--ensayo' } else { '--minutos=10' }
     wsl -d $Distro -u root -e python3 -B -u "$carpeta/registrar_ps3.py" $Movil $extra | Tee-Object -Variable salida
     $ps3 = $salida | Select-String '^PS3=(.+)$' | ForEach-Object { $_.Matches[0].Groups[1].Value } | Select-Object -First 1
     if ($ps3) {
         "La PS3 ya tiene registrado tu móvil. Su dirección es $ps3"
+        # El PC va a usar la dirección de la PS3: encendida, contestarían los dos.
+        Read-Host 'Apaga la PS3 desde su menú (en reposo vale) y pulsa Intro' | Out-Null
         if ($serie) { & $adb -s $serie shell cmd bluetooth_manager enable | Out-Null }
         else { Read-Host 'Enciende el Bluetooth del móvil y pulsa Intro' | Out-Null }
         Start-Sleep 6

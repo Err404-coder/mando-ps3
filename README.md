@@ -7,7 +7,8 @@ hardware añadido: la consola la acepta como su propio mando.
 
 - **PS3 apagada:** pulsa PS en la app y se enciende.
 - **PS3 ya encendida: apaga el Bluetooth del móvil** y pulsa cualquier botón. Con el Bluetooth encendido conecta
-  pero la consola no hace caso; la app lo avisa y ofrece apagarlo, y al hacerlo conecta sola. Una vez conectado se puede volver a encender: sigue obedeciendo.
+  pero la consola no hace caso; la app lo avisa y ofrece apagarlo, y al hacerlo conecta sola. Una vez conectado se
+  puede volver a encender: sigue obedeciendo.
 
 Para conectar con el Bluetooth apagado, en Android tiene que estar activada la búsqueda de dispositivos
 Bluetooth (Ajustes › Ubicación › Servicios de ubicación), que es lo que mantiene la radio en marcha.
@@ -17,14 +18,11 @@ Mientras dura la conexión hay una notificación fija que la mantiene viva.
 **No elimines «PS3» de los dispositivos vinculados del móvil**, aunque Android avise de que ya no está
 vinculada: ahí se guarda la ficha que permite conectar. Si se borra, hay que repetir el registro.
 
-## Registro (una sola vez)
+## Primera sincronización
 
-Hace falta un PC con Windows, Bluetooth, PowerShell 7, WSL con BlueZ y
-[usbipd-win](https://github.com/dorssel/usbipd-win), con el móvil conectado por ADB.
+Antes de usarla hay que registrar el móvil en la PS3, **una sola vez** y con ayuda de un PC con Windows y Bluetooth.
 
-1. Ejecuta `registro/registrar-ps3.ps1` cerca de la consola. Con `-Ensayo` solo comprueba el PC.
-2. En la PS3: **Ajustes › Ajustes de accesorios › Registrar mando a distancia BD**, e inicia el registro.
-3. Acepta en el móvil el aviso para vincular «PS3».
+**[Guía paso a paso](registro/README.md)**
 
 ## Cómo funciona
 
@@ -67,8 +65,8 @@ desde el PC con la PS3 ya encendida, `0x40020C`, `0x10020C` y `0x02020C` fueron 
 Android quita ese bit cuando para el perfil de audio A2DP, y eso ocurre al apagar el Bluetooth. Si la búsqueda
 de dispositivos está activada, la radio sigue en marcha (estado `BLE_ON`), anuncia `0x52020C` y deja abrir los
 canales. El 2026-12-16, con un vídeo puesto en la PS3 ya encendida, obedeció a PAUSE y PLAY en ese estado, sin
-pedir antes el GET_REPORT: por eso ahí la app no usa su ausencia como señal de que la ignoran. Al volver a encender el Bluetooth la
-conexión se mantiene: la consola solo mira la clase al conectar.
+pedir antes el GET_REPORT: por eso ahí la app no usa su ausencia como señal de que la ignoran. Al volver a
+encender el Bluetooth la conexión se mantiene: la consola solo mira la clase al conectar.
 
 Fuentes: [protocolo del mando (Fedora)](https://fedoraproject.org/wiki/Features/PlayStationBDRemote),
 [búsqueda limitada y conexión sin autenticar (harmony-ng)](https://github.com/avias8/harmony-ng/pull/1).
