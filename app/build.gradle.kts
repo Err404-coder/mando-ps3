@@ -1,7 +1,14 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
 }
+
+// La clave de firma vive fuera del proyecto; local.properties (que no se sube) dice dónde con «firma=ruta».
+// Sin ella, la versión «release» se compila sin firmar.
+fun properties(file: File) = Properties().apply { if (file.exists()) file.reader().use { load(it) } }
+val signingFile = properties(rootProject.file("local.properties")).getProperty("firma")?.let(::File)?.takeIf { it.exists() }
 
 android {
     namespace = "com.ps3remote.app"
@@ -12,7 +19,25 @@ android {
         minSdk = 28 // Android 9: primera versión con BluetoothHidDevice
         targetSdk = 36
         versionCode = 1
-        versionName = "0.1.0"
+        versionName = "1.0.0"
+    }
+
+    signingConfigs {
+        if (signingFile != null) {
+            val signing = properties(signingFile)
+            create("release") {
+                storeFile = signingFile.resolveSibling(signing.getProperty("archivo"))
+                storePassword = signing.getProperty("clave")
+                keyAlias = signing.getProperty("alias")
+                keyPassword = signing.getProperty("clave")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig = signingConfigs.findByName("release")
+        }
     }
 
     compileOptions {

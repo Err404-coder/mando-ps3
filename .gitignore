@@ -6,3 +6,8 @@ local.properties
 *.iml
 *.rar
 *.zip
+
+# Claves de firma: nunca se suben
+*.jks
+*.keystore
+firma.properties

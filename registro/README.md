@@ -30,7 +30,7 @@ winget install dorssel.usbipd-win
 ```
 
 ```powershell
-winget install Google.AndroidStudio
+winget install Google.PlatformTools
 ```
 
 ```powershell
@@ -69,14 +69,24 @@ usbipd bind --busid 2-10
    compilación**. En los que no son Samsung, el número suele estar directamente en **Acerca del teléfono**.
 2. En **Ajustes › Opciones de desarrollador**, activa **Depuración USB**.
 3. Conecta el móvil al PC por USB y acepta el aviso que sale en su pantalla.
-4. Descarga este repositorio, abre la carpeta con Android Studio, acepta lo que te pida instalar y pulsa **Run ▶**.
+4. Descarga el APK de la [última versión](https://github.com/Err404-coder/mando-ps3/releases/latest) e instálalo desde
+   una ventana nueva de PowerShell, cambiando el nombre si el tuyo es otro:
+
+   ```powershell
+   adb install "$HOME\Downloads\mando-ps3-1.0.0.apk"
+   ```
+
 5. Abre la app y dale el permiso de Bluetooth.
+
+En los Samsung, si no deja instalar, desactiva mientras tanto **Ajustes › Seguridad y privacidad › Bloqueador
+automático**, y vuelve a activarlo al terminar.
 
 Deja el móvil conectado al PC y con el Bluetooth encendido.
 
 ## 4. Haz un ensayo, sin la PS3
 
-Abre **PowerShell 7** (no hace falta que sea de administrador) en la carpeta del proyecto:
+Descarga este repositorio con **Code › Download ZIP** y descomprímelo. Abre **PowerShell 7** (no hace falta que sea de
+administrador) en esa carpeta:
 
 ```powershell
 pwsh -ExecutionPolicy Bypass -File registro\registrar-ps3.ps1 -Ensayo
@@ -119,6 +129,7 @@ Si no vas a repetir el registro, puedes dejar de compartir el Bluetooth del PC d
 
 | Qué pasa | Qué hacer |
 |---|---|
+| `No encuentro adb` | Cierra PowerShell y ábrelo otra vez. Si sigue igual, repite `winget install Google.PlatformTools` |
 | `No veo el móvil por ADB` | Revisa el cable, la depuración USB y el aviso del móvil. También puedes escribir su dirección a mano: `-Movil 00:11:22:33:44:55`. Está en **Ajustes › Acerca del teléfono › Información de estado** |
 | `Dirección Bluetooth del móvil no válida` | Tu móvil no la da por ADB: pásala con `-Movil`, como arriba |
 | `No encuentro el adaptador Bluetooth del PC` | Enciende el Bluetooth de Windows y comprueba que salga en `usbipd list` |

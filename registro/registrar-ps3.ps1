@@ -8,7 +8,9 @@ param([switch]$Ensayo, [string]$Distro = 'Ubuntu-24.04', [string]$Movil)
 
 $ErrorActionPreference = 'Stop'
 $env:WSL_UTF8 = 1
-$adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
+$adb = (Get-Command adb -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1).Source
+if (-not $adb) { $adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" }
+if (-not (Test-Path $adb)) { throw 'No encuentro adb. Instálalo con «winget install Google.PlatformTools» y abre otra ventana.' }
 
 $serie = (& $adb devices) -match '\tdevice$' -notmatch '^emulator' | ForEach-Object { ($_ -split '\t')[0] } | Select-Object -First 1
 if (-not $Movil) {

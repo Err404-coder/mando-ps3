@@ -1,7 +1,17 @@
 # Mando PS3
 
-App Android que funciona como el mando BD Bluetooth de la PS3, con sus 51 botones. Sin root, sin wifi y sin
-hardware añadido: la consola la acepta como su propio mando.
+App Android **gratuita** que funciona como el mando BD Bluetooth de la PS3, con sus 51 botones. Sin root, sin wifi
+y sin hardware añadido: la consola la acepta como su propio mando. Sin anuncios, sin cuentas y sin conexión a internet.
+
+<img src="docs/captura.png" width="260" alt="La app: los botones del mando BD en la pantalla del móvil">
+
+## Descarga
+
+1. Baja el APK de la [última versión](https://github.com/Err404-coder/mando-ps3/releases/latest).
+2. Sigue la **[guía de primera sincronización](registro/README.md)**: hace falta una sola vez, con un PC con Windows y
+   Bluetooth. Sin ella, la PS3 no reconoce el móvil.
+
+Probada solo en un Samsung Galaxy A36 con Android 17. En otros móviles puede no funcionar.
 
 ## Uso
 
@@ -17,12 +27,6 @@ Mientras dura la conexión hay una notificación fija que la mantiene viva.
 
 **No elimines «PS3» de los dispositivos vinculados del móvil**, aunque Android avise de que ya no está
 vinculada: ahí se guarda la ficha que permite conectar. Si se borra, hay que repetir el registro.
-
-## Primera sincronización
-
-Antes de usarla hay que registrar el móvil en la PS3, **una sola vez** y con ayuda de un PC con Windows y Bluetooth.
-
-**[Guía paso a paso](registro/README.md)**
 
 ## Cómo funciona
 
@@ -45,6 +49,9 @@ Antes de usarla hay que registrar el móvil en la PS3, **una sola vez** y con ay
 ```powershell
 $env:JAVA_HOME="$env:ProgramFiles\Android\Android Studio\jbr"; .\gradlew.bat testDebugUnitTest assembleDebug
 ```
+
+Para la versión firmada, añade a `local.properties` una línea `firma=ruta/firma.properties` y usa `assembleRelease`.
+Ese archivo lleva `archivo`, `alias` y `clave`. Sin él, `assembleRelease` la deja sin firmar.
 
 ## Código
 
@@ -70,3 +77,14 @@ encender el Bluetooth la conexión se mantiene: la consola solo mira la clase al
 
 Fuentes: [protocolo del mando (Fedora)](https://fedoraproject.org/wiki/Features/PlayStationBDRemote),
 [búsqueda limitada y conexión sin autenticar (harmony-ng)](https://github.com/avias8/harmony-ng/pull/1).
+
+## Licencia
+
+Freeware: puedes usarla, modificarla y compartirla gratis, pero **no venderla ni darle un uso comercial**. Se ofrece
+sin garantía. Los términos completos, en inglés, están en [LICENSE.md](LICENSE.md) (PolyForm Noncommercial 1.0.0).
+
+La app incluye AndroidX, Jetpack Compose y las bibliotecas de Kotlin, con licencia
+[Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+
+Proyecto independiente, sin relación con Sony Interactive Entertainment. «PlayStation» y «PS3» son marcas de Sony y se
+mencionan solo para indicar la compatibilidad.
