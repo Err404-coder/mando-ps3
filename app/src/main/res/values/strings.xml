@@ -1,0 +1,41 @@
+<resources>
+    <string name="app_name">Mando PS3</string>
+
+    <string name="state_unsupported">Este Android no permite actuar como mando de PS3</string>
+    <string name="state_permission">Falta el permiso de Bluetooth</string>
+    <string name="state_bluetooth_off">Bluetooth apagado</string>
+    <string name="state_no_console">Sin consola emparejada</string>
+    <string name="state_idle">Pulsa PS para encender la PS3</string>
+    <string name="state_idle_off">Listo: pulsa cualquier botón</string>
+    <string name="state_ignored">PS3 ya encendida: apaga el Bluetooth del móvil</string>
+    <string name="notification_channel">Conexión con la PS3</string>
+    <string name="notification_title">Conectado a la PS3</string>
+    <string name="notification_disconnect">Desconectar</string>
+    <string name="state_not_found">La consola no responde</string>
+    <string name="state_not_found_off">La consola no responde. Prueba con el Bluetooth encendido</string>
+    <string name="state_connecting">Conectando…</string>
+    <string name="state_connected">Conectado a %1$s</string>
+
+    <string name="action_allow">Permitir</string>
+    <string name="action_enable">Encender</string>
+    <string name="action_disable">Apagar</string>
+    <string name="action_pair">Conectar</string>
+    <string name="action_menu">Consola</string>
+    <string name="action_close">Cerrar</string>
+
+    <string name="pair_title">Conectar con la PS3</string>
+    <string name="pair_help">La PS3 tiene que haber registrado antes este móvil como mando BD. Se hace una sola vez, desde el PC, y al terminar te da la dirección de la consola.</string>
+    <string name="pair_address">Dirección Bluetooth de la PS3</string>
+    <string name="pair_connect">Conectar</string>
+
+    <string name="console_title">Consola</string>
+    <string name="console_none">Ninguna consola guardada</string>
+    <string name="console_pair_new">Emparejar otra PS3</string>
+    <string name="console_forget">Olvidar esta consola</string>
+    <string name="console_log">Registro de diagnóstico</string>
+
+    <string name="log_title">Registro de diagnóstico</string>
+    <string name="log_empty">Todavía no hay nada registrado</string>
+    <string name="log_copy">Copiar</string>
+    <string name="log_copied">Registro copiado</string>
+</resources>
