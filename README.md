@@ -1,90 +1,95 @@
-# Mando PS3
+# Mando PS3 (PS3 remote for Android)
 
-App Android **gratuita** que funciona como el mando BD Bluetooth de la PS3, con sus 51 botones. Sin root, sin wifi
-y sin hardware añadido: la consola la acepta como su propio mando. Sin anuncios, sin cuentas y sin conexión a internet.
+**English** · [Español](README.es.md)
 
-<img src="docs/captura.png" width="260" alt="La app: los botones del mando BD en la pantalla del móvil">
+A **free** Android app that works as the PS3's Bluetooth BD Remote Control, with all 51 buttons. No root, no Wi-Fi and
+no extra hardware: the console accepts it as its own remote. No ads, no accounts and no internet connection.
 
-## Descarga
+<img src="docs/captura.png" width="260" alt="The app: the BD remote's buttons on the phone screen">
 
-1. Baja el APK de la [última versión](https://github.com/Err404-coder/mando-ps3/releases/latest).
-2. Sigue la **[guía de primera sincronización](registro/README.md)**: hace falta una sola vez, con un PC con Windows y
-   Bluetooth. Sin ella, la PS3 no reconoce el móvil.
+The remote's buttons are labelled in English, but the app's messages are only in Spanish for now.
 
-Probada solo en un Samsung Galaxy A36 con Android 17. En otros móviles puede no funcionar.
+## Download
 
-## Uso
+1. Get the APK from the [latest release](https://github.com/Err404-coder/mando-ps3/releases/latest).
+2. Follow the **[first-time setup guide](registro/README.md)**. You only do it once, with a Windows PC that has
+   Bluetooth. Without it, the PS3 won't recognise the phone.
 
-- **PS3 apagada:** pulsa PS en la app y se enciende.
-- **PS3 ya encendida: apaga el Bluetooth del móvil** y pulsa cualquier botón. Con el Bluetooth encendido conecta
-  pero la consola no hace caso; la app lo avisa y ofrece apagarlo, y al hacerlo conecta sola. Una vez conectado se
-  puede volver a encender: sigue obedeciendo.
+Only tested on a Samsung Galaxy A36 running Android 17. It may not work on other phones.
 
-Para conectar con el Bluetooth apagado, en Android tiene que estar activada la búsqueda de dispositivos
-Bluetooth (Ajustes › Ubicación › Servicios de ubicación), que es lo que mantiene la radio en marcha.
+## How to use it
 
-Mientras dura la conexión hay una notificación fija que la mantiene viva.
+- **PS3 off:** press PS in the app and the console turns on.
+- **PS3 already on: turn off Bluetooth on the phone**, then press any button in the app. With Bluetooth on, the app
+  connects but the console ignores it; the app warns you and offers to turn Bluetooth off, then reconnects by itself.
+  Once connected you can turn Bluetooth back on, and the remote keeps working.
 
-**No elimines «PS3» de los dispositivos vinculados del móvil**, aunque Android avise de que ya no está
-vinculada: ahí se guarda la ficha que permite conectar. Si se borra, hay que repetir el registro.
+To connect with Bluetooth turned off, Android's Bluetooth scanning must be enabled (Settings › Location › Location
+services). That is what keeps the radio running.
 
-## Cómo funciona
+While connected, a permanent notification keeps the connection alive.
 
-| Problema | Solución |
+**Don't remove "PS3" from the phone's paired devices**, even if Android says it is no longer paired: it stores the
+record that makes the connection possible. If you remove it, you have to do the setup again.
+
+## How it works
+
+| Problem | Solution |
 |---|---|
-| La PS3 busca su mando con una búsqueda limitada (LIAC) que Android no contesta | El PC la contesta una vez usando la dirección del móvil (`registrar_ps3.py`) |
-| El perfil HID de Android exige autenticación y la PS3 no la contesta | La app abre directamente los canales L2CAP 17 y 19, sin autenticación (`HidChannel.kt`) |
-| Una PS3 encendida mira la clase Bluetooth de quien conecta y descarta a un teléfono | Se conecta con el Bluetooth apagado, que cambia esa clase; o la enciende el móvil, y entonces no la mira |
-| Android 17 solo abre canales así, hacia equipos sin ERTM, si anuncian cierto servicio | El PC adopta la dirección de la PS3, lo anuncia y se empareja con el móvil (`ficha_ps3.py`) |
+| The PS3 looks for its remote with a limited inquiry (LIAC), which Android doesn't answer | The PC answers it once, using the phone's address (`registrar_ps3.py`) |
+| Android's HID profile requires authentication, which the PS3 doesn't answer | The app opens L2CAP channels 17 and 19 directly, without authentication (`HidChannel.kt`) |
+| A PS3 that is already on checks the caller's Bluetooth class and rejects phones | Connect with Bluetooth turned off, which changes that class; or let the phone turn the console on, in which case it doesn't check |
+| Android 17 only opens such channels, to devices without ERTM, if they advertise a certain service | The PC takes the PS3's address, advertises that service and pairs with the phone (`ficha_ps3.py`) |
 
-## Requisitos y límites
+## Requirements and limits
 
-- Android 17, o uno anterior que incluya `l2c_should_skip_ertm`. Probado solo en un Galaxy A36.
-- `createInsecureL2capSocket` no es una función pública: no se podría publicar en Google Play y una versión
-  futura de Android podría quitarla.
-- No es posible en iPhone.
+- Android 17, or an earlier version that includes `l2c_should_skip_ertm`. Only tested on a Galaxy A36.
+- `createInsecureL2capSocket` is not a public function: the app couldn't be published on Google Play, and a future
+  Android version could remove it.
+- It isn't possible on iPhone.
 
-## Compilar
+## Building
 
 ```powershell
 $env:JAVA_HOME="$env:ProgramFiles\Android\Android Studio\jbr"; .\gradlew.bat testDebugUnitTest assembleDebug
 ```
 
-Para la versión firmada, añade a `local.properties` una línea `firma=ruta/firma.properties` y usa `assembleRelease`.
-Ese archivo lleva `archivo`, `alias` y `clave`. Sin él, `assembleRelease` la deja sin firmar.
+For the signed version, add a `firma=path/firma.properties` line to `local.properties` and use `assembleRelease`. That
+file contains `archivo` (keystore file), `alias` and `clave` (password). Without it, `assembleRelease` leaves the APK
+unsigned.
 
-## Código
+## Code
 
-- `protocol/`: botones e informes del mando.
-- `bluetooth/`: canales y conexión.
-- `ui/`: mando y diálogos.
-- `registro/`: registro desde el PC.
+- `protocol/`: the remote's buttons and reports.
+- `bluetooth/`: channels and connection.
+- `ui/`: remote and dialogs.
+- `registro/`: setup from the PC.
 
-## Comprobado con la PS3
+## Tested with the PS3
 
-Con la misma dirección y los mismos informes, la consola contesta `49 01 10 00` (GET_REPORT) y obedece a la
-clase `0x00250C`, e ignora a `0x5A020C`, la del móvil. Encendida desde la app, pregunta lo mismo al móvil y
-el menú responde. Falta repasar uno a uno los 51 botones.
+With the same address and the same reports, the console replies `49 01 10 00` (GET_REPORT) and obeys class `0x00250C`,
+but ignores `0x5A020C`, the phone's class. When the app turns the console on, it asks the phone the same thing and the
+menu responds. The 51 buttons have not all been checked one by one yet.
 
-Lo que la consola rechaza es un solo bit de esa clase: el de servicio *Capturing* (`0x080000`). Probando
-desde el PC con la PS3 ya encendida, `0x40020C`, `0x10020C` y `0x02020C` fueron aceptadas y `0x08020C` no.
+The console only rejects one bit of that class: the *Capturing* service bit (`0x080000`). Testing from the PC with the
+PS3 already on, `0x40020C`, `0x10020C` and `0x02020C` were accepted and `0x08020C` was not.
 
-Android quita ese bit cuando para el perfil de audio A2DP, y eso ocurre al apagar el Bluetooth. Si la búsqueda
-de dispositivos está activada, la radio sigue en marcha (estado `BLE_ON`), anuncia `0x52020C` y deja abrir los
-canales. El 2026-12-16, con un vídeo puesto en la PS3 ya encendida, obedeció a PAUSE y PLAY en ese estado, sin
-pedir antes el GET_REPORT: por eso ahí la app no usa su ausencia como señal de que la ignoran. Al volver a
-encender el Bluetooth la conexión se mantiene: la consola solo mira la clase al conectar.
+Android clears that bit when it stops the A2DP audio profile, which happens when Bluetooth is turned off. If Bluetooth
+scanning is enabled, the radio keeps running (`BLE_ON` state), advertises `0x52020C` and still lets apps open the
+channels. On 2026-12-16, with a video playing on a PS3 that was already on, the console obeyed PAUSE and PLAY in that
+state without sending GET_REPORT first, so in that case the app doesn't treat its absence as being ignored. The
+connection survives turning Bluetooth back on: the console only checks the class when connecting.
 
-Fuentes: [protocolo del mando (Fedora)](https://fedoraproject.org/wiki/Features/PlayStationBDRemote),
-[búsqueda limitada y conexión sin autenticar (harmony-ng)](https://github.com/avias8/harmony-ng/pull/1).
+Sources: [remote protocol (Fedora)](https://fedoraproject.org/wiki/Features/PlayStationBDRemote),
+[limited inquiry and unauthenticated connection (harmony-ng)](https://github.com/avias8/harmony-ng/pull/1).
 
-## Licencia
+## License
 
-Freeware: puedes usarla, modificarla y compartirla gratis, pero **no venderla ni darle un uso comercial**. Se ofrece
-sin garantía. Los términos completos, en inglés, están en [LICENSE.md](LICENSE.md) (PolyForm Noncommercial 1.0.0).
+Freeware: you may use, modify and share it for free, but **you may not sell it or use it commercially**. It comes with
+no warranty. The full terms are in [LICENSE.md](LICENSE.md) (PolyForm Noncommercial 1.0.0).
 
-La app incluye AndroidX, Jetpack Compose y las bibliotecas de Kotlin, con licencia
-[Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+The app includes AndroidX, Jetpack Compose and the Kotlin libraries, under the
+[Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) license.
 
-Proyecto independiente, sin relación con Sony Interactive Entertainment. «PlayStation» y «PS3» son marcas de Sony y se
-mencionan solo para indicar la compatibilidad.
+This is an independent project, not affiliated with Sony Interactive Entertainment. "PlayStation" and "PS3" are
+trademarks of Sony and are mentioned only to indicate compatibility.

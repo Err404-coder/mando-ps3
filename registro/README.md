@@ -1,25 +1,30 @@
-# Primera sincronización con la PS3
+# First-time setup with the PS3
 
-Esto se hace **una sola vez**. Después el PC ya no hace falta: el móvil se conecta solo a la consola.
+**English** · [Español](README.es.md)
 
-La PS3 no encuentra un móvil Android cuando busca mandos. Por eso el PC contesta en su lugar: durante unos minutos
-usa la dirección Bluetooth de tu móvil, la PS3 la apunta como mando y, desde entonces, quien se conecta es el móvil.
+You only do this **once**. After that the PC is no longer needed: the phone connects to the console on its own.
 
-## Qué necesitas
+The PS3 can't find an Android phone when it searches for remotes, so the PC answers for it. For a few minutes the PC
+uses your phone's Bluetooth address, the PS3 registers it as a remote and, from then on, the phone is the one that
+connects.
 
-- Una PS3. No hace falta modificarla.
-- Un móvil **Android**. Probado solo en un Samsung Galaxy A36 con Android 17; en otros puede no funcionar. En iPhone
-  no es posible.
-- Un PC con **Windows 11** y Bluetooth, cerca de la PS3. Probado solo con Bluetooth Intel (AX211). Otros adaptadores
-  valen si dejan cambiar su dirección; el ensayo del paso 4 lo comprueba sin tocar la consola.
-- Un mando normal para moverte por el menú de la PS3.
+The script and the app show their messages in Spanish. This guide quotes them as they appear, with a translation.
 
-> Mientras dura el registro, el PC se queda sin Bluetooth. Si tu ratón, teclado o auriculares van por Bluetooth, ten
-> a mano un ratón y un teclado con cable.
+## What you need
 
-## 1. Prepara el PC
+- A PS3. It doesn't need to be modified.
+- An **Android** phone. Only tested on a Samsung Galaxy A36 with Android 17; it may not work on others. It isn't
+  possible on iPhone.
+- A **Windows 11** PC with Bluetooth, close to the PS3. Only tested with Intel Bluetooth (AX211). Other adapters will
+  do if they allow their address to be changed; the rehearsal in step 4 checks this without touching the console.
+- A regular controller to move around the PS3 menu.
 
-Abre PowerShell **como administrador** e instala los programas:
+> During the setup, the PC has no Bluetooth. If your mouse, keyboard or headphones use Bluetooth, keep a wired mouse
+> and keyboard at hand.
+
+## 1. Prepare the PC
+
+Open PowerShell **as administrator** and install the programs:
 
 ```powershell
 winget install Microsoft.PowerShell
@@ -37,8 +42,8 @@ winget install Google.PlatformTools
 wsl --install -d Ubuntu-24.04
 ```
 
-Reinicia el PC si te lo pide. Al abrir Ubuntu por primera vez te hará crear un usuario. Después, actualiza WSL e
-instala lo que falta dentro de Linux:
+Restart the PC if asked. The first time you open Ubuntu it will ask you to create a user. Then update WSL and install
+what's missing inside Linux:
 
 ```powershell
 wsl --update
@@ -48,105 +53,108 @@ wsl --update
 wsl -d Ubuntu-24.04 -u root -e sh -c "apt update && apt install -y bluez zstd linux-firmware"
 ```
 
-## 2. Permite prestar el Bluetooth a Linux
+## 2. Allow Linux to borrow the Bluetooth adapter
 
-En PowerShell **como administrador**, busca la línea de tu adaptador Bluetooth y quédate con su número (`BUSID`, por
-ejemplo `2-10`):
+In PowerShell **as administrator**, find the line for your Bluetooth adapter and note its number (`BUSID`, for example
+`2-10`):
 
 ```powershell
 usbipd list
 ```
 
-Compártelo, cambiando `2-10` por el tuyo:
+Share it, replacing `2-10` with yours:
 
 ```powershell
 usbipd bind --busid 2-10
 ```
 
-## 3. Instala la app en el móvil
+## 3. Install the app on the phone
 
-1. En el móvil, entra en **Ajustes › Acerca del teléfono › Información de software** y toca siete veces **Número de
-   compilación**. En los que no son Samsung, el número suele estar directamente en **Acerca del teléfono**.
-2. En **Ajustes › Opciones de desarrollador**, activa **Depuración USB**.
-3. Conecta el móvil al PC por USB y acepta el aviso que sale en su pantalla.
-4. Descarga el APK de la [última versión](https://github.com/Err404-coder/mando-ps3/releases/latest) e instálalo desde
-   una ventana nueva de PowerShell, cambiando el nombre si el tuyo es otro:
+1. On the phone, go to **Settings › About phone › Software information** and tap **Build number** seven times. On
+   non-Samsung phones it is usually directly in **About phone**.
+2. In **Settings › Developer options**, turn on **USB debugging**.
+3. Connect the phone to the PC by USB and accept the prompt on its screen.
+4. Download the APK from the [latest release](https://github.com/Err404-coder/mando-ps3/releases/latest) and install it
+   from a new PowerShell window, changing the name if yours is different:
 
    ```powershell
    adb install "$HOME\Downloads\mando-ps3-1.0.0.apk"
    ```
 
-5. Abre la app y dale el permiso de Bluetooth.
+5. Open the app and grant the Bluetooth permission.
 
-En los Samsung, si no deja instalar, desactiva mientras tanto **Ajustes › Seguridad y privacidad › Bloqueador
-automático**, y vuelve a activarlo al terminar.
+On Samsung phones, if the installation is blocked, temporarily turn off **Settings › Security and privacy › Auto
+Blocker**, and turn it back on when you finish.
 
-Deja el móvil conectado al PC y con el Bluetooth encendido.
+Leave the phone connected to the PC, with Bluetooth on.
 
-## 4. Haz un ensayo, sin la PS3
+## 4. Do a rehearsal, without the PS3
 
-Descarga este repositorio con **Code › Download ZIP** y descomprímelo. Abre **PowerShell 7** (no hace falta que sea de
-administrador) en esa carpeta:
+Download this repository with **Code › Download ZIP** and unzip it. Open **PowerShell 7** (not necessarily as
+administrator) in that folder:
 
 ```powershell
 pwsh -ExecutionPolicy Bypass -File registro\registrar-ps3.ps1 -Ensayo
 ```
 
-Tiene que aparecer `ENSAYO CORRECTO`. Si no sale, mira [Si algo falla](#si-algo-falla) antes de seguir.
+You should see `ENSAYO CORRECTO` (rehearsal successful). If you don't, check [Troubleshooting](#troubleshooting) before
+going on.
 
-## 5. Registra el móvil en la PS3
+## 5. Register the phone on the PS3
 
-1. Enciende la PS3 y, en el PC, ejecuta:
+1. Turn on the PS3 and run this on the PC:
 
    ```powershell
    pwsh -ExecutionPolicy Bypass -File registro\registrar-ps3.ps1
    ```
 
-2. Espera a que el PC diga `Visible como mando BD. Inicia el registro en la PS3.`
-3. En la PS3, entra en **Ajustes › Ajustes de accesorios › Registrar mando a distancia BD** e inicia el registro.
-   La consola pedirá pulsar START y ENTER a la vez: **no toques nada**, lo hace el PC.
-4. Cuando el PC diga que la PS3 ya tiene registrado tu móvil, **apunta la dirección que muestra**: es la de tu
-   consola. Luego **apaga la PS3** desde su menú (vale con dejarla en reposo, con la luz roja) y pulsa Intro en el PC.
-5. En el móvil saldrá un aviso para vincular **«PS3»**. Acéptalo.
-6. Cuando el PC diga `Listo`, se abrirá la app con la dirección de tu consola ya puesta. Pulsa **Conectar**: la PS3
-   debería encenderse y obedecer.
+2. Wait until the PC says `Visible como mando BD. Inicia el registro en la PS3.` (visible as a BD remote, start the
+   registration on the PS3).
+3. On the PS3, go to **Settings › Accessory Settings › Register BD Remote Control** and start the registration. The
+   console will ask you to press START and ENTER at the same time: **don't touch anything**, the PC does it for you.
+4. When the PC says `La PS3 ya tiene registrado tu móvil` (the PS3 has registered your phone), **write down the address
+   it shows**: it is your console's. Then **turn off the PS3** from its menu (standby, with the red light, is fine) and
+   press Enter on the PC.
+5. The phone will ask you to pair with **"PS3"**. Accept.
+6. When the PC says `Listo` (done), the app opens with your console's address already filled in. Tap **Conectar**
+   (Connect): the PS3 should turn on and obey.
 
-Ya puedes desconectar el móvil del PC.
+You can now unplug the phone from the PC.
 
-## Después
+## Afterwards
 
-- **PS3 apagada:** pulsa PS en la app.
-- **PS3 ya encendida:** apaga el Bluetooth del móvil, pulsa cualquier botón en la app y, cuando conecte, vuelve a
-  encenderlo si quieres. Necesita tener activada la búsqueda de dispositivos Bluetooth, en **Ajustes › Ubicación ›
-  Servicios de ubicación**.
-- **No borres «PS3»** de los dispositivos vinculados del móvil, aunque Android diga que ya no está vinculada. Si la
-  borras, repite el paso 5.
+- **PS3 off:** press PS in the app.
+- **PS3 already on:** turn off Bluetooth on the phone, press any button in the app and, once it connects, turn
+  Bluetooth back on if you want. This needs Bluetooth scanning to be enabled, in **Settings › Location › Location
+  services**.
+- **Don't remove "PS3"** from the phone's paired devices, even if Android says it is no longer paired. If you remove
+  it, repeat step 5.
 
-Si no vas a repetir el registro, puedes dejar de compartir el Bluetooth del PC desde PowerShell de administrador, con
-`usbipd unbind --busid` y tu número.
+If you won't repeat the setup, you can stop sharing the PC's Bluetooth adapter from PowerShell as administrator, with
+`usbipd unbind --busid` and your number.
 
-## Si algo falla
+## Troubleshooting
 
-| Qué pasa | Qué hacer |
+| What happens | What to do |
 |---|---|
-| `No encuentro adb` | Cierra PowerShell y ábrelo otra vez. Si sigue igual, repite `winget install Google.PlatformTools` |
-| `No veo el móvil por ADB` | Revisa el cable, la depuración USB y el aviso del móvil. También puedes escribir su dirección a mano: `-Movil 00:11:22:33:44:55`. Está en **Ajustes › Acerca del teléfono › Información de estado** |
-| `Dirección Bluetooth del móvil no válida` | Tu móvil no la da por ADB: pásala con `-Movil`, como arriba |
-| `No encuentro el adaptador Bluetooth del PC` | Enciende el Bluetooth de Windows y comprueba que salga en `usbipd list` |
-| `Falta compartir el adaptador` | Repite el paso 2 |
-| `falta zstd` o `falta el firmware` | Repite el último comando del paso 1 |
-| `Linux no ha reconocido el adaptador` | Ejecuta `wsl --update` y `wsl --shutdown`, y prueba otra vez. Si sigue igual, ese adaptador no es compatible |
-| `cambiar la dirección: el adaptador responde error` | El adaptador no deja cambiar su dirección. Prueba con otro PC u otro adaptador USB |
-| La PS3 no encuentra el mando | Acerca el PC a la consola y reinicia la búsqueda cuando salga otra vez `Visible como mando BD` |
-| El móvil rechaza el emparejamiento o no sale el aviso | Comprueba que la PS3 esté apagada y el Bluetooth del móvil encendido. Si ya había una «PS3» vinculada, bórrala y repite el paso 5 |
-| El PC sigue sin Bluetooth al acabar | Ejecuta `usbipd detach --busid` con tu número, o reinicia el PC. Su dirección original vuelve sola |
-| La app conecta, pero la PS3 no hace caso | Ya estaba encendida: apaga el Bluetooth del móvil y pulsa un botón |
+| `No encuentro adb` (adb not found) | Close PowerShell and open it again. If it still fails, repeat `winget install Google.PlatformTools` |
+| `No veo el móvil por ADB` (phone not found over ADB) | Check the cable, USB debugging and the prompt on the phone. You can also type its address yourself: `-Movil 00:11:22:33:44:55`. It is in **Settings › About phone › Status information** |
+| `Dirección Bluetooth del móvil no válida` (invalid phone address) | Your phone doesn't provide it over ADB: pass it with `-Movil`, as above |
+| `No encuentro el adaptador Bluetooth del PC` (PC Bluetooth adapter not found) | Turn on Bluetooth in Windows and check that the adapter appears in `usbipd list` |
+| `Falta compartir el adaptador` (adapter not shared) | Repeat step 2 |
+| `falta zstd` or `falta el firmware` (zstd or firmware missing) | Repeat the last command in step 1 |
+| `Linux no ha reconocido el adaptador` (Linux didn't recognise the adapter) | Run `wsl --update` and `wsl --shutdown`, then try again. If it still fails, that adapter isn't compatible |
+| `cambiar la dirección: el adaptador responde error` (error changing the address) | The adapter doesn't allow its address to be changed. Try another PC or another USB adapter |
+| The PS3 doesn't find the remote | Move the PC closer to the console and restart the search when `Visible como mando BD` appears again |
+| The phone rejects the pairing, or the prompt doesn't appear | Make sure the PS3 is off and the phone's Bluetooth is on. If a "PS3" was already paired, remove it and repeat step 5 |
+| The PC still has no Bluetooth at the end | Run `usbipd detach --busid` with your number, or restart the PC. Its original address comes back by itself |
+| The app connects, but the PS3 ignores it | The console was already on: turn off the phone's Bluetooth and press a button |
 
-Si pides ayuda en público, **borra antes las direcciones** con forma `00:11:22:33:44:55` de los mensajes: identifican
-tu móvil y tu consola.
+If you ask for help in public, **remove any addresses** that look like `00:11:22:33:44:55` from the messages first: they
+identify your phone and your console.
 
-## Qué está comprobado
+## What has been tested
 
-Los dos registros (en la PS3 y en el móvil) funcionaron con una PS3 real, ejecutados por separado y con la consola
-apagada en el segundo. El script que los encadena reproduce esas condiciones, pero todavía no se ha ejecutado entero de
-una vez con una consola.
+Both registrations (on the PS3 and on the phone) worked with a real PS3, run separately and with the console off for
+the second one. The script that chains them reproduces those conditions, but it hasn't yet been run from start to
+finish with a console.
